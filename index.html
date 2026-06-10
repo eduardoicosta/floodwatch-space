@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloodWatch Space</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <header class="hero">
+        <h1>🌎 FloodWatch Space</h1>
+        <p>
+            Plataforma inteligente de monitoramento de enchentes utilizando
+            dados climáticos e observação terrestre por satélites.
+        </p>
+    </header>
+
+    <main class="container">
+
+        <section class="search-box">
+            <input
+                type="text"
+                id="cidade"
+                placeholder="Digite uma cidade">
+
+            <button onclick="buscarCidade()">
+                Buscar
+            </button>
+
+            <button onclick="usarLocalizacao()">
+                📍 Minha Localização
+            </button>
+        </section>
+
+        <section id="dashboard" class="hidden">
+           
+            <div class="satellite-tracker">
+                <p>🛰️ Alvo Orbital Fixado: <span id="coordenadas">--</span></p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <span>🌡</span>
+                    <h3>Temperatura</h3>
+                    <p id="temp">--</p>
+                </div>
+
+                <div class="card">
+                    <span>💧</span>
+                    <h3>Umidade</h3>
+                    <p id="umidade">--</p>
+                </div>
+
+                <div class="card">
+                    <span>💨</span>
+                    <h3>Vento</h3>
+                    <p id="vento">--</p>
+                </div>
+
+                <div class="card">
+                    <span>🌧</span>
+                    <h3>Chuva</h3>
+                    <p id="chuva">--</p>
+                </div>
+            </div>
+
+            <div class="risk-card">
+                <h2 id="riscoTexto">
+                    Nível de risco
+                </h2>
+                <div class="risk-bar">
+                    <div id="riskFill"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Previsão de Chuva (24h)</h2>
+                <canvas id="graficoChuva"></canvas>
+            </div>
+
+            <div class="panel">
+                <h2>Mapa da Região</h2>
+                <div id="map"></div>
+            </div>
+
+            <div class="panel">
+                <h2>Recomendações</h2>
+                <div id="recomendacoes"></div>
+            </div>
+
+            <div class="panel">
+                <h2>Últimas Consultas</h2>
+                <ul id="historico"></ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>📡 <strong>Space Connect:</strong> Dados climáticos alimentados por modelos globais baseados em observação terrestre via satélites (NASA/ESA).</p>
+        <p>Utilizado para análise preventiva de riscos e apoio à tomada de decisão em situações de emergência.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
